@@ -15,9 +15,13 @@ export const StartWhatsAppSession = async (
   });
 
   try {
-    console.log("VAI!");
     await whatsappProvider.init(whatsapp);
   } catch (err) {
     logger.error(err);
+    await whatsapp.update({ status: "DISCONNECTED", qrcode: "" });
+    io.emit("whatsappSession", {
+      action: "update",
+      session: whatsapp
+    });
   }
 };

@@ -44,7 +44,7 @@ export interface WhatsappProvider {
   sendTyping?(sessionId: number, chatId: string): Promise<void>;
 }
 
-const provider = process.env.WHATSAPP_PROVIDER || "wwebjs";
+const provider = (process.env.WHATSAPP_PROVIDER || "zapo").toLowerCase().trim();
 
 const providersMap: Record<string, WhatsappProvider> = {
   wwebjs: WhatsappWebJsProvider,
@@ -52,6 +52,6 @@ const providersMap: Record<string, WhatsappProvider> = {
   whaileys: ZapoProvider
 };
 
-const whatsappProvider = providersMap[provider];
+const whatsappProvider = providersMap[provider] || ZapoProvider;
 
 export { whatsappProvider };
